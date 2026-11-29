@@ -358,7 +358,7 @@ class LessonEngine:
         - Header, summary and the full topic table fit on page 1; a long
           quiz history continues on page 2 with its headings repeated."""
         s = self.report_summary()
-        now = datetime.now().strftime("%d %B %Y, %H:%M")
+        now = datetime.now().strftime("%d %b %Y, %H:%M")  # short month: fits on one line
         avg = f"{s['average_pct']}%" if s["average_pct"] is not None else "–"
         pct = s["progress_pct"]
         nowrap = "white-space:nowrap;"
@@ -461,16 +461,19 @@ class LessonEngine:
 <html><body style="font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;
                    font-size:10pt; color:{text};">
 
+<!-- Fixed column widths + nowrap: without them Qt sized the columns
+     from their content and, with Windows fonts, the date column took
+     half the page and wrapped the title onto 2 lines. -->
 <table width="100%" cellspacing="0" cellpadding="0"><tr>
-  <td>
-    <p style="font-size:8.5pt; color:{_R['accent']}; font-weight:700; margin:0;">
+  <td width="62%" valign="bottom">
+    <p style="font-size:8.5pt; color:{_R['accent']}; font-weight:700; margin:0; {nowrap}">
       NEXUS AI &nbsp;:&nbsp; PYTHON ASSISTANT</p>
-    <p style="font-size:22pt; color:{text}; font-weight:700; margin:0;">
+    <p style="font-size:22pt; color:{text}; font-weight:700; margin:0; {nowrap}">
       Learning Report</p>
   </td>
-  <td align="right" valign="bottom" style="font-size:8.5pt; color:{muted};">
-    <p style="margin:0;">Generated {now}</p>
-    <p style="margin:0;"><b style="color:{text};">{ver}</b></p>
+  <td width="38%" align="right" valign="bottom" style="font-size:8.5pt; color:{muted};">
+    <p style="margin:0; {nowrap}">Generated {now}</p>
+    <p style="margin:0; {nowrap}"><b style="color:{text};">{ver}</b></p>
   </td>
 </tr></table>
 <table width="100%" cellspacing="0" cellpadding="0" style="margin-top:8px;"><tr>
