@@ -4,7 +4,7 @@ All notable changes to this project are documented here.
 Format based on [Keep a Changelog](https://keepachangelog.com/), and uses
 [Semantic Versioning](https://semver.org/) (MAJOR.MINOR.PATCH).
 
-## [Unreleased]
+## [1.3.1] - November 29, 2026
 
 ### Changed
 - PDF report redesign: white header with a thin accent line instead of
@@ -16,6 +16,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), and uses
   to page 2
 
 ### Fixed
+- PDF header: on Windows "NEXUS AI : PYTHON ASSISTANT" and "Learning
+  Report" wrapped onto 2 lines, which also pushed Quiz History to page
+  2 with only 1 quiz; the header columns now have fixed widths, no
+  wrapping, and a shorter month name in the date (Nov)
 - Reset Progress now also clears the quiz history (and any quiz in
   progress); before, `/progress` and the PDF report still showed the
   old quiz scores after a reset
