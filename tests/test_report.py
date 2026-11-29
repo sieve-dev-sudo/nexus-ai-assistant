@@ -157,3 +157,14 @@ def test_pdf_page_count(engine, tmp_path, quizzes):
     if quizzes == 20:
         expected = 2  # 20 rows still fit on page 2
     assert pages == expected
+
+
+def test_header_columns_have_fixed_widths_and_do_not_wrap(engine):
+    """On Windows the header title wrapped onto 2 lines (and pushed Quiz
+    History to page 2) because the columns had no widths."""
+    out = engine.build_report_html("1.3.0")
+    header = out[:out.index("Topics done")]
+    assert '<td width="62%"' in header and '<td width="38%"' in header
+    for text in ("PYTHON ASSISTANT", "Learning Report", "Generated", "v1.3.0"):
+        line = header[header.rindex("<p", 0, header.index(text)):header.index(text)]
+        assert "white-space:nowrap" in line, text
