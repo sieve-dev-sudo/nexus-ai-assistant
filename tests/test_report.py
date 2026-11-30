@@ -103,15 +103,15 @@ def test_pdf_file_is_written(engine, tmp_path):
     assert path.read_bytes()[:5] == b"%PDF-"
 
 
-def test_long_history_starts_on_new_page(engine):
-    """Up to 4 quizzes fit on page 1; more start Quiz History on page 2
-    so the table is never split with an empty band under the topic table."""
-    assert engine.REPORT_HISTORY_ROWS_ON_PAGE_1 == 4
-    for _ in range(4):
+@pytest.mark.parametrize("quizzes", [0, 1, 6])
+def test_quiz_history_always_starts_on_page_2(engine, quizzes):
+    """Quiz History always starts on a new page, however short it is."""
+    for _ in range(quizzes):
         _add_attempt(engine, "loop", 2)
-    assert "page-break-before:always" not in engine.build_report_html()
-    _add_attempt(engine, "loop", 2)
-    assert "page-break-before:always" in engine.build_report_html()
+    out = engine.build_report_html()
+    assert out.count("page-break-before:always") == 1
+    brk = out.index("page-break-before:always")
+    assert out.index("Topic Progress") < brk < out.index("Quiz History")
 
 
 def test_topic_table_has_one_row_per_topic(engine):
@@ -135,10 +135,9 @@ def test_header_has_no_solid_color_block(engine):
     assert "Learning Report" in header
 
 
-@pytest.mark.parametrize("quizzes", [0, 4, 5, 20])
-def test_pdf_page_count(engine, tmp_path, quizzes):
-    """Page 1 holds header, summary, all topics and up to 4 quiz rows;
-    a longer history moves to page 2."""
+@pytest.mark.parametrize("quizzes", [0, 1, 4, 20])
+def test_pdf_has_two_pages(engine, tmp_path, quizzes):
+    """Page 1: header, summary, topic table. Page 2: Quiz History."""
     pytest.importorskip("PyQt5")
     import os
     import re
@@ -151,20 +150,24 @@ def test_pdf_page_count(engine, tmp_path, quizzes):
     for _ in range(quizzes):
         _add_attempt(engine, "loop", 2)
     path = tmp_path / "report.pdf"
-    assert export_pdf(engine.build_report_html("1.3.0"), str(path))
+    assert export_pdf(engine.build_report_html("1.3.1"), str(path))
     pages = len(re.findall(rb"/Type\s*/Page[^s]", path.read_bytes()))
-    expected = 1 if quizzes <= engine.REPORT_HISTORY_ROWS_ON_PAGE_1 else 2
-    if quizzes == 20:
-        expected = 2  # 20 rows still fit on page 2
-    assert pages == expected
+    assert pages == 2
 
 
-def test_header_columns_have_fixed_widths_and_do_not_wrap(engine):
-    """On Windows the header title wrapped onto 2 lines (and pushed Quiz
-    History to page 2) because the columns had no widths."""
-    out = engine.build_report_html("1.3.0")
+def test_header_lines_are_stacked(engine):
+    """No side-by-side header columns: on Windows the right-hand column
+    (date + version) was squeezed and cut off. Each header line is its
+    own paragraph, top to bottom."""
+    out = engine.build_report_html("1.3.1")
     header = out[:out.index("Topics done")]
-    assert '<td width="62%"' in header and '<td width="38%"' in header
-    for text in ("PYTHON ASSISTANT", "Learning Report", "Generated", "v1.3.0"):
-        line = header[header.rindex("<p", 0, header.index(text)):header.index(text)]
-        assert "white-space:nowrap" in line, text
+    assert 'width="62%"' not in header and 'width="38%"' not in header
+    order = [header.index(t) for t in
+             ("PYTHON ASSISTANT", "Learning Report", "Generated", "v1.3.1")]
+    assert order == sorted(order)
+
+
+def test_header_without_version(engine):
+    out = engine.build_report_html()
+    header = out[:out.index("Topics done")]
+    assert "Generated" in header and "&nbsp;·&nbsp;" not in header
