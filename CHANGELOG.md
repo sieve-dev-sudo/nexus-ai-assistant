@@ -12,14 +12,14 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), and uses
   viewers), 4 summary boxes (Topics done, Progress, Quizzes taken,
   Average score), and Topic Progress as a real table
   (# / Topic / Status / Best quiz) styled like the Quiz History table
-- Page 1 now holds up to 4 quiz rows (was 3) before Quiz History moves
-  to page 2
+- Page 1 shows the summary and the full Topic Progress table; Quiz
+  History always starts on page 2
 
 ### Fixed
-- PDF header: on Windows "NEXUS AI : PYTHON ASSISTANT" and "Learning
-  Report" wrapped onto 2 lines, which also pushed Quiz History to page
-  2 with only 1 quiz; the header columns now have fixed widths, no
-  wrapping, and a shorter month name in the date (Nov)
+- PDF header: on Windows the title wrapped onto 2 lines and the date
+  and version were cut off; the header lines are now stacked top to
+  bottom (title, then date and version), with a shorter month name
+  in the date (Nov)
 - Reset Progress now also clears the quiz history (and any quiz in
   progress); before, `/progress` and the PDF report still showed the
   old quiz scores after a reset
