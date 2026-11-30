@@ -335,11 +335,6 @@ class LessonEngine:
             "best_by_topic": best,
         }
 
-    # How many quiz rows fit on page 1 under the topic table. A longer
-    # history starts on page 2 in one piece (a table split across pages
-    # leaves an empty band at the bottom of page 1).
-    REPORT_HISTORY_ROWS_ON_PAGE_1 = 4
-
     def build_report_html(self, version: str = "", author: str = "Mr. Siev E") -> str:
         """Build the learning report as HTML for Qt's rich-text engine
         (QTextDocument), which the UI then prints to a PDF file.
@@ -355,8 +350,8 @@ class LessonEngine:
         - Topic Progress and Quiz History are real tables with the same
           style (light header row, thin row dividers), so the data reads
           like a table: # / Topic / Status / Best quiz.
-        - Header, summary and the full topic table fit on page 1; a long
-          quiz history continues on page 2 with its headings repeated."""
+        - Page 1: header, summary and the full topic table. Page 2:
+          Quiz History (always), so the two tables never share a page."""
         s = self.report_summary()
         now = datetime.now().strftime("%d %b %Y, %H:%M")  # short month: fits on one line
         avg = f"{s['average_pct']}%" if s["average_pct"] is not None else "–"
@@ -419,7 +414,6 @@ class LessonEngine:
                             topic_rows)
 
         # ── Quiz History table ───────────────────────────────────────
-        history_on_new_page = len(self.quiz_history) > self.REPORT_HISTORY_ROWS_ON_PAGE_1
         if self.quiz_history:
             quiz_rows = []
             for a in reversed(self.quiz_history):  # newest first
@@ -456,26 +450,21 @@ class LessonEngine:
         empty = (f'<td style="background-color:{_R["track"]}; font-size:3pt;">&nbsp;</td>'
                  if pct < 100 else "")
         ver = f"v{html.escape(version)}" if version else ""
+        ver_html = f' &nbsp;·&nbsp; <b style="color:{text};">{ver}</b>' if ver else ""
 
         return f"""
 <html><body style="font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;
                    font-size:10pt; color:{text};">
 
-<!-- Fixed column widths + nowrap: without them Qt sized the columns
-     from their content and, with Windows fonts, the date column took
-     half the page and wrapped the title onto 2 lines. -->
-<table width="100%" cellspacing="0" cellpadding="0"><tr>
-  <td width="62%" valign="bottom">
-    <p style="font-size:8.5pt; color:{_R['accent']}; font-weight:700; margin:0; {nowrap}">
-      NEXUS AI &nbsp;:&nbsp; PYTHON ASSISTANT</p>
-    <p style="font-size:22pt; color:{text}; font-weight:700; margin:0; {nowrap}">
-      Learning Report</p>
-  </td>
-  <td width="38%" align="right" valign="bottom" style="font-size:8.5pt; color:{muted};">
-    <p style="margin:0; {nowrap}">Generated {now}</p>
-    <p style="margin:0; {nowrap}"><b style="color:{text};">{ver}</b></p>
-  </td>
-</tr></table>
+<!-- Header lines are stacked, not in two side-by-side columns: on
+     Windows the fonts come out larger, and the right-hand column
+     (date + version) got squeezed and cut off. -->
+<p style="font-size:8.5pt; color:{_R['accent']}; font-weight:700; margin:0;">
+  NEXUS AI &nbsp;:&nbsp; PYTHON ASSISTANT</p>
+<p style="font-size:22pt; color:{text}; font-weight:700; margin:0;">
+  Learning Report</p>
+<p style="font-size:8.5pt; color:{muted}; margin:0;">
+  Generated {now}{ver_html}</p>
 <table width="100%" cellspacing="0" cellpadding="0" style="margin-top:8px;"><tr>
   <td style="background-color:{_R['accent']}; font-size:1.5pt;">&nbsp;</td></tr></table>
 
@@ -491,7 +480,7 @@ class LessonEngine:
 {section("Topic Progress", f"{s['done']} of {s['total']} completed")}
 {topic_table}
 
-{section("Quiz History", quiz_note, new_page=history_on_new_page)}
+{section("Quiz History", quiz_note, new_page=True)}
 {quiz_block}
 
 <table width="100%" cellspacing="0" cellpadding="0" style="margin-top:12px;"><tr>
