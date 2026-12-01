@@ -54,6 +54,61 @@
       ],
       "answer": 1,
       "explain": "Python ជា Case-sensitive៖ អក្សរតូច និងអក្សរធំខុសគ្នា ដូច្នេះ name និង Name ជា 2 variable ផ្សេងគ្នា។"
+    },
+    {
+      "question": "print(\"Sum =\", 5 + 3)\n\nតើកូដខាងលើបង្ហាញអ្វី?",
+      "options": [
+        "Sum = 53",
+        "Sum = 8",
+        "Sum =5 + 3",
+        "Error"
+      ],
+      "answer": 1,
+      "explain": "print() អាចបង្ហាញតម្លៃច្រើនដោយបំបែកដោយ ',' ហើយដាក់ space ចន្លោះ។ 5 + 3 ត្រូវគណនាមុន ដូច្នេះបាន Sum = 8។"
+    },
+    {
+      "question": "តើ Python ប្រើអ្វីសម្រាប់ comment ច្រើនជួរ?",
+      "options": [
+        "/* ... */",
+        "// ... //",
+        "<!-- ... -->",
+        "\"\"\" ... \"\"\""
+      ],
+      "answer": 3,
+      "explain": "Python ប្រើ \"\"\" ... \"\"\" សម្រាប់ comment ច្រើនជួរ ហើយ # សម្រាប់ comment មួយជួរ។"
+    },
+    {
+      "question": "តើ Python ប្រើអ្វីដើម្បីកំណត់ block នៃកូដ (ឧ. ខាងក្នុង if) ជំនួស { } ?",
+      "options": [
+        "ពាក្យ end",
+        "វង់ក្រចក ( )",
+        "សញ្ញា ;",
+        "Indentation (ការចូលបន្ទាត់)"
+      ],
+      "answer": 3,
+      "explain": "Python ប្រើ Indentation (4 spaces) ដើម្បីកំណត់ block ជំនួស { } ដូចភាសា C/Java។"
+    },
+    {
+      "question": "x = 5\ny = 10\nprint(x + y)\n\nតើកូដខាងលើបង្ហាញអ្វី?",
+      "options": [
+        "x + y",
+        "Error",
+        "15",
+        "510"
+      ],
+      "answer": 2,
+      "explain": "x និង y ជាលេខ (int) ដូច្នេះ x + y គឺបូកលេខ 5 + 10 = 15។"
+    },
+    {
+      "question": "តើ statement ក្នុង Python ត្រូវការសញ្ញា ';' នៅចុងជួរដែរឬទេ?",
+      "options": [
+        "មិនត្រូវការទេ",
+        "ត្រូវការតែជួរចុងក្រោយ",
+        "ត្រូវការជានិច្ច",
+        "ត្រូវការតែក្នុង if"
+      ],
+      "answer": 0,
+      "explain": "ខុសពី C/Java, Python មិនត្រូវការ ';' នៅចុងជួរទេ។ ជួរថ្មីមួយ = statement ថ្មីមួយ។"
     }
   ],
   "variables": [
@@ -111,6 +166,61 @@
       ],
       "answer": 2,
       "explain": "int(\"25\") បម្លែង string ទៅជាលេខ 25 ដូច្នេះ 25 + 5 = 30។"
+    },
+    {
+      "question": "តើ type(19.99) ត្រឡប់ Data Type អ្វី?",
+      "options": [
+        "bool",
+        "str",
+        "int",
+        "float"
+      ],
+      "answer": 3,
+      "explain": "19.99 ជាលេខទសភាគ ដូច្នេះវាជា float។"
+    },
+    {
+      "question": "តើតម្លៃណាមួយសម្គាល់ថា 'គ្មានតម្លៃ' ក្នុង Python?",
+      "options": [
+        "\"\"",
+        "0",
+        "None",
+        "False"
+      ],
+      "answer": 2,
+      "explain": "None សម្គាល់ថាគ្មានតម្លៃ។ 0, \"\" និង False សុទ្ធតែជាតម្លៃមួយដែរ។"
+    },
+    {
+      "question": "តើ float(\"10\") ស្មើអ្វី?",
+      "options": [
+        "\"10.0\"",
+        "Error",
+        "10",
+        "10.0"
+      ],
+      "answer": 3,
+      "explain": "float() បម្លែង string \"10\" ទៅជាលេខទសភាគ 10.0។"
+    },
+    {
+      "question": "a, b, c = 1, 2, 3\n\nតើ b ស្មើប៉ុន្មាន?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "(1, 2, 3)"
+      ],
+      "answer": 1,
+      "explain": "Multiple assignment ដាក់តម្លៃតាមលំដាប់៖ a = 1, b = 2, c = 3។"
+    },
+    {
+      "question": "តើឈ្មោះ variable ណាមួយ ខុស តាមច្បាប់ Python?",
+      "options": [
+        "user1",
+        "user_name",
+        "_private",
+        "my-name"
+      ],
+      "answer": 3,
+      "explain": "ឈ្មោះ variable មិនអាចមានសញ្ញា '-' ទេ។ ត្រូវប្រើ '_' វិញ (ឧ. my_name)។"
     }
   ],
   "operators": [
@@ -168,6 +278,61 @@
       ],
       "answer": 3,
       "explain": "'//' ជាការចែកយកតែលេខគត់ (floor division)៖ 7 // 2 = 3។ ចំណែក 7 / 2 = 3.5។"
+    },
+    {
+      "question": "តើ 10 % 3 ស្មើប៉ុន្មាន?",
+      "options": [
+        "3",
+        "3.33",
+        "0",
+        "1"
+      ],
+      "answer": 3,
+      "explain": "'%' ឲ្យតម្លៃសល់ពីការចែក៖ 10 ÷ 3 = 3 សល់ 1។"
+    },
+    {
+      "question": "តើ 10 != 3 ត្រឡប់អ្វី?",
+      "options": [
+        "Error",
+        "False",
+        "True",
+        "7"
+      ],
+      "answer": 2,
+      "explain": "'!=' មានន័យថា 'មិនស្មើ'។ 10 មិនស្មើ 3 ដូច្នេះបាន True។"
+    },
+    {
+      "question": "x = 10\nx += 5\n\nតើ x ស្មើប៉ុន្មាន?",
+      "options": [
+        "105",
+        "5",
+        "15",
+        "10"
+      ],
+      "answer": 2,
+      "explain": "x += 5 មានន័យដូច x = x + 5 ដូច្នេះ x = 10 + 5 = 15។"
+    },
+    {
+      "question": "age = 20\nhas_id = False\nprint(age >= 18 and has_id)\n\nតើកូដខាងលើបង្ហាញអ្វី?",
+      "options": [
+        "True",
+        "False",
+        "Error",
+        "18"
+      ],
+      "answer": 1,
+      "explain": "'and' ត្រូវការឲ្យ condition ទាំងពីរជា True។ has_id ជា False ដូច្នេះលទ្ធផលជា False។"
+    },
+    {
+      "question": "តើ x = 5 និង x == 5 ខុសគ្នាយ៉ាងណា?",
+      "options": [
+        "'=' ប្រៀបធៀប, '==' កំណត់តម្លៃ",
+        "'=' កំណត់តម្លៃ, '==' ប្រៀបធៀប",
+        "ដូចគ្នាទាំងស្រុង",
+        "'==' ប្រើតែជាមួយ string"
+      ],
+      "answer": 1,
+      "explain": "x = 5 ដាក់តម្លៃ 5 ចូល x។ x == 5 សួរថា 'តើ x ស្មើ 5 ឬទេ?' ហើយត្រឡប់ True/False។"
     }
   ],
   "conditional": [
@@ -225,6 +390,61 @@
       ],
       "answer": 2,
       "explain": "85 >= 90 ជា False ដូច្នេះពិនិត្យ elif៖ 85 >= 80 ជា True ហើយ grade = \"B\"។ else មិនដំណើរការទេ។"
+    },
+    {
+      "question": "age = 15\nif age >= 18:\n    print(\"Adult\")\nelif age >= 13:\n    print(\"Teenager\")\nelse:\n    print(\"Child\")\n\nតើកូដខាងលើបង្ហាញអ្វី?",
+      "options": [
+        "Teenager",
+        "Error",
+        "Adult",
+        "Child"
+      ],
+      "answer": 0,
+      "explain": "15 >= 18 ជា False ដូច្នេះពិនិត្យ elif៖ 15 >= 13 ជា True ហើយបង្ហាញ Teenager។"
+    },
+    {
+      "question": "តើ if ដែលនៅខាងក្នុង if មួយទៀត ហៅថាអ្វី?",
+      "options": [
+        "elif",
+        "Loop",
+        "Function",
+        "Nested if"
+      ],
+      "answer": 3,
+      "explain": "Nested if គឺការដាក់ if ខាងក្នុង if មួយទៀត ដើម្បីពិនិត្យ condition ជាជំហានៗ។"
+    },
+    {
+      "question": "username = \"admin\"\npassword = \"0000\"\nif username == \"admin\" and password == \"1234\":\n    print(\"Login success!\")\nelse:\n    print(\"Wrong\")\n\nតើកូដខាងលើបង្ហាញអ្វី?",
+      "options": [
+        "admin",
+        "Login success!",
+        "Wrong",
+        "គ្មានលទ្ធផល"
+      ],
+      "answer": 2,
+      "explain": "password មិនស្មើ \"1234\" ទេ។ 'and' ត្រូវការឲ្យទាំងពីរជា True ដូច្នេះ else ដំណើរការ។"
+    },
+    {
+      "question": "x = 7\nif x > 5 or x < 0:\n    print(\"Yes\")\nelse:\n    print(\"No\")\n\nតើកូដខាងលើបង្ហាញអ្វី?",
+      "options": [
+        "Error",
+        "No",
+        "Yes",
+        "YesNo"
+      ],
+      "answer": 2,
+      "explain": "'or' ត្រូវការតែ condition មួយជា True។ 7 > 5 ជា True ដូច្នេះបង្ហាញ Yes។"
+    },
+    {
+      "question": "x = 3\nif not x > 5:\n    print(\"Small\")\nelse:\n    print(\"Big\")\n\nតើកូដខាងលើបង្ហាញអ្វី?",
+      "options": [
+        "Error",
+        "None",
+        "Big",
+        "Small"
+      ],
+      "answer": 3,
+      "explain": "x > 5 ជា False ហើយ 'not' ប្តូរវាទៅជា True ដូច្នេះបង្ហាញ Small។"
     }
   ],
   "loop": [
@@ -282,6 +502,61 @@
       ],
       "answer": 1,
       "explain": "វា print 0, 1, 2 (3 ដង)។ ពេល n = 3 condition n < 3 ក្លាយជា False ហើយ loop ឈប់។"
+    },
+    {
+      "question": "for i in range(1, 4):\n    print(i)\n\nតើ loop ខាងលើបង្ហាញលេខអ្វីខ្លះ?",
+      "options": [
+        "0, 1, 2, 3",
+        "1, 2, 3",
+        "1, 2, 3, 4",
+        "0, 1, 2"
+      ],
+      "answer": 1,
+      "explain": "range(1, 4) ចាប់ពី 1 ហើយឈប់មុន 4 ដូច្នេះបាន 1, 2, 3។"
+    },
+    {
+      "question": "for num in range(10):\n    if num == 5:\n        break\n    if num % 2 != 0:\n        continue\n    print(num)\n\nតើ loop ខាងលើបង្ហាញលេខអ្វីខ្លះ?",
+      "options": [
+        "1, 3",
+        "0, 2, 4, 6, 8",
+        "0, 2, 4",
+        "0, 1, 2, 3, 4"
+      ],
+      "answer": 2,
+      "explain": "continue រំលងលេខសេស ហើយ break បញ្ឈប់ loop ពេល num ដល់ 5 ដូច្នេះបាន 0, 2, 4។"
+    },
+    {
+      "question": "តើ loop ណាមួយដំណើរការដរាបណា condition នៅតែ True?",
+      "options": [
+        "break",
+        "for",
+        "while",
+        "range"
+      ],
+      "answer": 2,
+      "explain": "while loop ដំណើរការម្តងហើយម្តងទៀត ដរាបណា condition នៅតែ True។"
+    },
+    {
+      "question": "count = 0\nwhile count < 5:\n    print(count)\n\nតើមានអ្វីកើតឡើង (ភ្លេច count += 1)?",
+      "options": [
+        "Infinite loop (មិនចេះចប់)",
+        "Loop ដំណើរការ 5 ដង",
+        "Loop មិនដំណើរការទេ",
+        "Error ភ្លាមៗ"
+      ],
+      "answer": 0,
+      "explain": "count មិនដែលប្តូរ ដូច្នេះ count < 5 ជា True ជានិច្ច ហើយ loop មិនចេះចប់។"
+    },
+    {
+      "question": "total = 0\nfor n in [1, 2, 3]:\n    total += n\nprint(total)\n\nតើកូដខាងលើបង្ហាញអ្វី?",
+      "options": [
+        "6",
+        "3",
+        "0",
+        "123"
+      ],
+      "answer": 0,
+      "explain": "loop បូកលេខនីមួយៗចូល total៖ 0 + 1 + 2 + 3 = 6។"
     }
   ],
   "array": [
@@ -339,6 +614,61 @@
       ],
       "answer": 2,
       "explain": "List នេះមាន 3 ធាតុ index ត្រឹមត្រូវគឺ 0 ដល់ 2។ index 3 ហួសព្រំដែន ដូច្នេះកើត IndexError។ ធាតុចុងក្រោយគឺ fruits[-1]។"
+    },
+    {
+      "question": "nums = [3, 1, 4, 1, 5]\nprint(min(nums), max(nums), sum(nums))\n\nតើកូដខាងលើបង្ហាញអ្វី?",
+      "options": [
+        "1 4 14",
+        "1 5 13",
+        "1 5 14",
+        "3 5 14"
+      ],
+      "answer": 2,
+      "explain": "min() = 1 (តូចបំផុត), max() = 5 (ធំបំផុត), sum() = 3+1+4+1+5 = 14។"
+    },
+    {
+      "question": "fruits = [\"apple\", \"banana\"]\nfruits.insert(0, \"mango\")\nprint(fruits[0])\n\nតើកូដខាងលើបង្ហាញអ្វី?",
+      "options": [
+        "banana",
+        "IndexError",
+        "apple",
+        "mango"
+      ],
+      "answer": 3,
+      "explain": "insert(0, \"mango\") បន្ថែម \"mango\" នៅទីតាំង index 0 (ខាងមុខគេ)។"
+    },
+    {
+      "question": "តើ method ណាមួយលុបធាតុតាម តម្លៃ (value)?",
+      "options": [
+        "append()",
+        "remove()",
+        "pop()",
+        "insert()"
+      ],
+      "answer": 1,
+      "explain": "remove() លុបតាមតម្លៃ (ឧ. fruits.remove(\"banana\"))។ pop() លុបតាម index។"
+    },
+    {
+      "question": "តើ list មួយអាចផ្ទុកធាតុដែលមាន type ខុសគ្នាបានទេ?",
+      "options": [
+        "បាន (ឧ. [1, \"a\", True])",
+        "បានតែ int និង float",
+        "បានតែ string",
+        "មិនបាន"
+      ],
+      "answer": 0,
+      "explain": "List អាចផ្ទុកធាតុ type ខុសគ្នាក្នុង list តែមួយបាន។"
+    },
+    {
+      "question": "nums = [1, 2]\nnums.add(3)\n\nតើមានអ្វីកើតឡើង?",
+      "options": [
+        "[1, 2, 3]",
+        "Error (list គ្មាន .add() ត្រូវប្រើ .append())",
+        "[3, 1, 2]",
+        "{1, 2, 3}"
+      ],
+      "answer": 1,
+      "explain": ".add() ជា method របស់ set។ List ត្រូវប្រើ .append() ដើម្បីបន្ថែមធាតុ។"
     }
   ],
   "function": [
@@ -396,6 +726,61 @@
       ],
       "answer": 1,
       "explain": "មិនបានផ្តល់ greeting ទេ ដូច្នេះវាប្រើតម្លៃលំនាំដើម \"Hello\" ហើយត្រឡប់ \"Hello, Dara!\"។"
+    },
+    {
+      "question": "def greet(name, greeting=\"Hello\"):\n    return f\"{greeting}, {name}!\"\n\nតើ greet(\"Dara\", \"Good morning\") ត្រឡប់អ្វី?",
+      "options": [
+        "Hello, Dara!",
+        "Error",
+        "Good morning, Dara!",
+        "Dara, Good morning!"
+      ],
+      "answer": 2,
+      "explain": "បានផ្តល់ greeting = \"Good morning\" ដូច្នេះវាជំនួសតម្លៃលំនាំដើម \"Hello\"។"
+    },
+    {
+      "question": "def double(x):\n    x * 2\n\nprint(double(3))\n\nតើកូដខាងលើបង្ហាញអ្វី?",
+      "options": [
+        "3",
+        "None",
+        "Error",
+        "6"
+      ],
+      "answer": 1,
+      "explain": "function គណនា x * 2 ប៉ុន្តែគ្មាន return ដូច្នេះវាត្រឡប់ None។ ត្រូវសរសេរ return x * 2។"
+    },
+    {
+      "question": "តើ function ត្រូវហៅប្រើដោយរបៀបណា?",
+      "options": [
+        "call function_name",
+        "function_name[arguments]",
+        "function_name(arguments)",
+        "def function_name()"
+      ],
+      "answer": 2,
+      "explain": "ហៅ function ដោយសរសេរឈ្មោះរបស់វា ហើយដាក់ arguments ក្នុង ( ) ឧ. add(3, 4)។"
+    },
+    {
+      "question": "def add(x, y):\n    return x + y\n\nតើ x និង y ហៅថាអ្វី?",
+      "options": [
+        "Parameter",
+        "Comment",
+        "Keyword",
+        "Return value"
+      ],
+      "answer": 0,
+      "explain": "x និង y ជា parameter គឺតម្លៃដែលបញ្ជូនចូល function ពេលហៅប្រើ។"
+    },
+    {
+      "question": "តើហេតុអ្វីគួរប្រើ function?",
+      "options": [
+        "ធ្វើឲ្យកូដដំណើរការបានតែម្តង",
+        "ហៅប្រើឡើងវិញបានច្រើនដង មិនចាំបាច់សរសេរកូដដដែលៗ",
+        "ដើម្បីសរសេរ comment",
+        "ដើម្បីជំនួស variable"
+      ],
+      "answer": 1,
+      "explain": "Function ជាប្លុកកូដមានឈ្មោះ ដែលអាចហៅប្រើឡើងវិញបានច្រើនដង។"
     }
   ],
   "data_structures": [
@@ -453,6 +838,61 @@
       ],
       "answer": 1,
       "explain": "Set លុប duplicate ចោលដោយស្វ័យប្រវត្តិ ដូច្នេះ nums = {1, 2, 3} មាន 3 ធាតុ។"
+    },
+    {
+      "question": "តើ Tuple ប្រើសញ្ញាអ្វីសម្រាប់បង្កើត?",
+      "options": [
+        "[ ]",
+        "( )",
+        "{ }",
+        "< >"
+      ],
+      "answer": 1,
+      "explain": "Tuple ប្រើ ( ) ឧ. point = (10, 20, 30)។ List ប្រើ [ ] ហើយ Set/Dictionary ប្រើ { }។"
+    },
+    {
+      "question": "point = (10, 20, 30)\nx, y, z = point\nprint(y)\n\nតើកូដខាងលើបង្ហាញអ្វី?",
+      "options": [
+        "(10, 20, 30)",
+        "10",
+        "30",
+        "20"
+      ],
+      "answer": 3,
+      "explain": "Unpacking បំបែក tuple តាមលំដាប់៖ x = 10, y = 20, z = 30។"
+    },
+    {
+      "question": "a = {1, 2, 3}\nb = {2, 3, 4}\nprint(a & b)\n\nតើកូដខាងលើបង្ហាញអ្វី?",
+      "options": [
+        "{1, 2, 3, 4}",
+        "{1, 4}",
+        "{2, 3}",
+        "{1, 2, 3}"
+      ],
+      "answer": 2,
+      "explain": "'&' (intersection) យកតែធាតុដែលមាននៅក្នុង set ទាំងពីរ គឺ {2, 3}។"
+    },
+    {
+      "question": "person = {\"name\": \"Dara\", \"age\": 20}\nprint(person.get(\"phone\", \"N/A\"))\n\nតើកូដខាងលើបង្ហាញអ្វី?",
+      "options": [
+        "None",
+        "N/A",
+        "KeyError",
+        "phone"
+      ],
+      "answer": 1,
+      "explain": "គ្មាន key \"phone\" ទេ ដូច្នេះ get() ត្រឡប់តម្លៃលំនាំដើម \"N/A\" ដោយមិន Error។"
+    },
+    {
+      "question": "បើចង់រកទិន្នន័យតាមឈ្មោះ (key) គួរប្រើ Data Structure មួយណា?",
+      "options": [
+        "List",
+        "Tuple",
+        "Dictionary",
+        "Set"
+      ],
+      "answer": 2,
+      "explain": "Dictionary ផ្ទុកទិន្នន័យជា key: value ដូច្នេះអាចរកតាមឈ្មោះបាន ឧ. person[\"name\"]។"
     }
   ],
   "functions_advanced": [
@@ -510,6 +950,61 @@
       ],
       "answer": 0,
       "explain": "map() អនុវត្ត function លើធាតុនីមួយៗ៖ 1*2, 2*2, 3*2 ដូច្នេះបាន [2, 4, 6]។"
+    },
+    {
+      "question": "def total(*nums):\n    return sum(nums)\n\nprint(total(1, 2, 3, 4, 5))\n\nតើកូដខាងលើបង្ហាញអ្វី?",
+      "options": [
+        "15",
+        "(1, 2, 3, 4, 5)",
+        "Error",
+        "5"
+      ],
+      "answer": 0,
+      "explain": "*nums ទទួល arguments ទាំងអស់ជា tuple ហើយ sum() បូកវា៖ 1+2+3+4+5 = 15។"
+    },
+    {
+      "question": "add = lambda x, y: x + y\n\nតើ add(3, 4) ត្រឡប់អ្វី?",
+      "options": [
+        "34",
+        "Error",
+        "12",
+        "7"
+      ],
+      "answer": 3,
+      "explain": "lambda ទទួល x និង y ហើយត្រឡប់ x + y = 3 + 4 = 7។"
+    },
+    {
+      "question": "តើ list(filter(lambda x: x % 2 == 0, [1, 2, 3, 4, 5])) ត្រឡប់អ្វី?",
+      "options": [
+        "[2, 4, 6, 8, 10]",
+        "[False, True, False, True, False]",
+        "[2, 4]",
+        "[1, 3, 5]"
+      ],
+      "answer": 2,
+      "explain": "filter() រក្សាទុកតែធាតុដែល function ត្រឡប់ True (លេខគូ) ដូច្នេះបាន [2, 4]។"
+    },
+    {
+      "question": "count = 0\ndef increment():\n    global count\n    count += 1\n\nincrement()\nincrement()\nprint(count)\n\nតើកូដខាងលើបង្ហាញអ្វី?",
+      "options": [
+        "Error",
+        "0",
+        "2",
+        "1"
+      ],
+      "answer": 2,
+      "explain": "'global count' អនុញ្ញាតឲ្យ function កែ variable ខាងក្រៅ។ ហៅ 2 ដង ដូច្នេះ count = 2។"
+    },
+    {
+      "question": "words = [\"banana\", \"kiwi\", \"apple\"]\nprint(sorted(words, key=len))\n\nតើកូដខាងលើបង្ហាញអ្វី?",
+      "options": [
+        "['banana', 'apple', 'kiwi']",
+        "['kiwi', 'apple', 'banana']",
+        "['apple', 'banana', 'kiwi']",
+        "['kiwi', 'banana', 'apple']"
+      ],
+      "answer": 1,
+      "explain": "key=len តម្រៀបតាមប្រវែងពាក្យ៖ kiwi (4), apple (5), banana (6)។"
     }
   ],
   "file_handling": [
@@ -567,6 +1062,61 @@
       ],
       "answer": 0,
       "explain": "read() អានទាំងអស់ជា string មួយ។ readline() អានមួយជួរ ហើយ readlines() ត្រឡប់ជា list នៃជួរ។"
+    },
+    {
+      "question": "តើ mode 'x' របស់ open() ធ្វើអ្វី?",
+      "options": [
+        "បង្កើត file ថ្មី (Error បើ file មានស្រាប់)",
+        "អាន file",
+        "បន្ថែមទិន្នន័យនៅចុង file",
+        "លុប file"
+      ],
+      "answer": 0,
+      "explain": "'x' បង្កើត file ថ្មីតែប៉ុណ្ណោះ។ បើ file នោះមានស្រាប់ វានឹងកើត Error។"
+    },
+    {
+      "question": "តើ f.readlines() ត្រឡប់ជាអ្វី?",
+      "options": [
+        "list of strings (មួយជួរ = មួយធាតុ)",
+        "dictionary",
+        "string តែមួយ",
+        "តែ 1 line"
+      ],
+      "answer": 0,
+      "explain": "readlines() អានទាំងអស់ ហើយត្រឡប់ list ដែលធាតុនីមួយៗជាជួរមួយ។"
+    },
+    {
+      "question": "ហេតុអ្វីគួរដាក់ encoding=\"utf-8\" ពេល open() file?",
+      "options": [
+        "ធ្វើឲ្យ file តូចជាង",
+        "ដើម្បីគាំទ្រភាសាខ្មែរ និង Unicode",
+        "ដើម្បីបិទ file ស្វ័យប្រវត្តិ",
+        "ដើម្បីអាន file binary"
+      ],
+      "answer": 1,
+      "explain": "encoding=\"utf-8\" ធានាថាអក្សរខ្មែរ និង Unicode ត្រូវបានអាន និងសរសេរត្រឹមត្រូវ។"
+    },
+    {
+      "question": "បើ open(\"data.txt\", \"r\") តែ file នោះមិនមាន តើមានអ្វីកើតឡើង?",
+      "options": [
+        "បង្កើត file ថ្មីទទេ",
+        "កើត Error",
+        "ត្រឡប់ string ទទេ",
+        "គ្មានអ្វីកើតឡើង"
+      ],
+      "answer": 1,
+      "explain": "Mode 'r' អានតែ file ដែលមានស្រាប់។ បើ file មិនមាន វានឹងកើត Error (FileNotFoundError)។"
+    },
+    {
+      "question": "តើ mode ណាមួយប្រើអាន file binary ដូចជារូបភាព ឬ PDF?",
+      "options": [
+        "'a'",
+        "'r'",
+        "'rb'",
+        "'x'"
+      ],
+      "answer": 2,
+      "explain": "'rb' គឺ read binary សម្រាប់ file ដែលមិនមែនជាអក្សរ ដូចជារូបភាព ឬ PDF។"
     }
   ],
   "oop": [
@@ -624,6 +1174,61 @@
       ],
       "answer": 2,
       "explain": "__str__ ត្រឡប់ string ដែល print() បង្ហាញសម្រាប់ object នោះ។"
+    },
+    {
+      "question": "class Animal:\n    def __init__(self, name, sound):\n        self.name = name\n        self.sound = sound\n    def speak(self):\n        return f\"{self.name} says {self.sound}!\"\n\ndog = Animal(\"Dog\", \"Woof\")\nprint(dog.speak())\n\nតើកូដខាងលើបង្ហាញអ្វី?",
+      "options": [
+        "Woof says Dog!",
+        "Dog says Woof!",
+        "Animal(Dog)",
+        "Error"
+      ],
+      "answer": 1,
+      "explain": "__init__ ដាក់ name = \"Dog\" និង sound = \"Woof\" ហើយ speak() ត្រឡប់ \"Dog says Woof!\"។"
+    },
+    {
+      "question": "តើ Class និង Object ខុសគ្នាយ៉ាងណា?",
+      "options": [
+        "Object ជា function មួយប្រភេទ",
+        "Class ជាប្លង់ ហើយ Object ជាការបង្កើតពិតពីប្លង់នោះ",
+        "Object ជាប្លង់ ហើយ Class ជាការបង្កើតពិត",
+        "ដូចគ្នាទាំងស្រុង"
+      ],
+      "answer": 1,
+      "explain": "Class ដូចជាប្លង់រថយន្ត ហើយ Object ដូចជារថយន្តពិតមួយគ្រឿងដែលបង្កើតតាមប្លង់នោះ។"
+    },
+    {
+      "question": "class Animal:\n    pass\n\nclass Dog(Animal):\n    pass\n\nrex = Dog()\nprint(isinstance(rex, Animal))\n\nតើកូដខាងលើបង្ហាញអ្វី?",
+      "options": [
+        "Dog",
+        "True",
+        "Error",
+        "False"
+      ],
+      "answer": 1,
+      "explain": "Dog inherit ពី Animal ដូច្នេះ object របស់ Dog ក៏ជា instance នៃ Animal ដែរ។"
+    },
+    {
+      "question": "តើ magic method ណាមួយដំណើរការពេលហៅ len(object)?",
+      "options": [
+        "__len__",
+        "__eq__",
+        "__str__",
+        "__init__"
+      ],
+      "answer": 0,
+      "explain": "__len__ កំណត់តម្លៃដែល len(object) ត្រឡប់។ __str__ សម្រាប់ print() ហើយ __eq__ សម្រាប់ '=='។"
+    },
+    {
+      "question": "តាម convention តើ attribute ដែលមាន '_' នៅខាងមុខ (ឧ. _balance) មានន័យថាអ្វី?",
+      "options": [
+        "Constant (កែមិនបាន)",
+        "Error",
+        "Private (មិនគួរប្រើពីខាងក្រៅ class)",
+        "Public (ប្រើពីគ្រប់កន្លែង)"
+      ],
+      "answer": 2,
+      "explain": "'_' នៅខាងមុខជា convention ប្រាប់ថា attribute នោះសម្រាប់ប្រើខាងក្នុង class ប៉ុណ្ណោះ (Encapsulation)។"
     }
   ]
 }
