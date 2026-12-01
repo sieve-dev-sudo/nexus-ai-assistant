@@ -4,6 +4,15 @@ All notable changes to this project are documented here.
 Format based on [Keep a Changelog](https://keepachangelog.com/), and uses
 [Semantic Versioning](https://semver.org/) (MAJOR.MINOR.PATCH).
 
+## [1.4.0] - November 30, 2026
+
+### Added
+- Every lesson quiz now has 10 questions (was 5): 55 new questions,
+  110 in total, all based on what each lesson teaches; every question
+  that shows code was checked by running it
+- Answer options are shuffled so the correct answer is spread over
+  A, B, C and D
+
 ## [1.3.1] - November 29, 2026
 
 ### Changed
