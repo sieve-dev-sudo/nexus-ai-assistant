@@ -85,14 +85,14 @@ def test_quiz_correct_answer_increments_score(engine):
     engine.get_response("/quiz basic")
     result = engine.get_response("B")  # basic Q1: answer index 1 = B
     assert "ត្រឹមត្រូវ" in result
-    assert "សំណួរ 2/5" in result  # advances to the next question
+    assert "សំណួរ 2/10" in result  # advances to the next question
 
 
 def test_quiz_wrong_answer_shows_correct_one(engine):
     engine.get_response("/quiz basic")
     result = engine.get_response("A")  # basic Q1 answer is B -> wrong
     assert "មិនត្រឹមត្រូវ" in result
-    assert "សំណួរ 2/5" in result
+    assert "សំណួរ 2/10" in result
 
 
 @pytest.mark.parametrize("bad", ["Z", "E", "hello", "AB", ""])
@@ -102,16 +102,16 @@ def test_quiz_invalid_answer_asks_again(engine, bad):
     engine.get_response("/quiz basic")
     result = engine.get_response(bad)
     assert "សូមឆ្លើយតែអក្សរ" in result
-    assert "សំណួរ 1/5" in result
+    assert "សំណួរ 1/10" in result
     # The quiz is still on Q1, so a correct answer now still scores.
-    assert "សំណួរ 2/5" in engine.get_response("B")
+    assert "សំណួរ 2/10" in engine.get_response("B")
 
 
 def test_quiz_completes_with_final_score(engine):
     engine.get_response("/quiz basic")
     result = _answer_all(engine, correct=True)
     assert "Quiz 🔰 Basic Python បញ្ចប់" in result
-    assert "5/5" in result
+    assert "10/10" in result
 
 
 def test_quiz_stop_mid_quiz(engine):
@@ -185,12 +185,12 @@ def test_keyword_match_also_marks_progress(engine):
 # ── Quiz history + export report ──────────────────────────────────────────
 def test_completing_a_quiz_records_history(engine):
     engine.get_response("/quiz basic")
-    _answer_all(engine, correct=True)  # finishes the 5-question quiz
+    _answer_all(engine, correct=True)  # finishes the 10-question quiz
     assert len(engine.quiz_history) == 1
     attempt = engine.quiz_history[0]
     assert attempt["topic"] == "basic"
-    assert attempt["score"] == 5
-    assert attempt["total"] == 5
+    assert attempt["score"] == 10
+    assert attempt["total"] == 10
 
 
 def test_stopping_a_quiz_early_does_not_record_history(engine):
@@ -224,7 +224,7 @@ def test_export_report_writes_csv(engine, tmp_path):
     assert "basic,Yes" in content
     assert "=== Quiz History ===" in content
     assert "loop" in content
-    assert ",5,5" in content  # score,total
+    assert ",10,10" in content  # score,total
 
 
 def test_export_report_handles_bad_path_gracefully(engine):
@@ -401,11 +401,11 @@ def test_progress_score_colors(engine, pct, color_key):
     assert f'<b style="color:{color};">{pct}%</b>' in result
 
 
-# ── Quiz content: 5 questions per lesson ─────────────────────────────────
+# ── Quiz content: 10 questions per lesson ─────────────────────────────────
 @pytest.mark.parametrize("topic", TOPIC_ORDER)
-def test_every_lesson_has_5_valid_questions(engine, topic):
+def test_every_lesson_has_10_valid_questions(engine, topic):
     questions = engine.quizzes[topic]
-    assert len(questions) == 5
+    assert len(questions) == 10
     for q in questions:
         assert q["question"].strip() and q["explain"].strip()
         assert len(q["options"]) == 4
@@ -421,8 +421,8 @@ def test_no_question_is_repeated():
 @pytest.mark.parametrize("topic", TOPIC_ORDER)
 def test_every_lesson_quiz_can_be_completed(engine, topic):
     engine.get_response(f"/quiz {topic}")
-    assert "សំណួរ 1/5" in engine._present_question()
-    assert "ពិន្ទុ: 5/5" in _answer_all(engine, correct=True)
+    assert "សំណួរ 1/10" in engine._present_question()
+    assert "ពិន្ទុ: 10/10" in _answer_all(engine, correct=True)
 
 
 def test_old_mixed_quiz_history_is_ignored(tmp_path):
@@ -443,7 +443,7 @@ def test_progress_mid_quiz_keeps_quiz_going(engine):
     result = engine.get_response("/progress")
     assert "វឌ្ឍនភាពការសិក្សា" in result and "នៅបន្ត" in result
     assert engine._quiz_state["index"] == 0          # nothing skipped
-    assert "សំណួរ 2/5" in engine.get_response("C")    # loop Q1 answer is C
+    assert "សំណួរ 2/10" in engine.get_response("C")    # loop Q1 answer is C
 
 
 # ── Reset Progress clears everything the report shows ───────────────────
@@ -469,3 +469,10 @@ def test_reset_clears_quiz_history_and_report(tmp_path):
     e2 = LessonEngine(progress_path=tmp_path / "p.json",
                       quiz_history_path=tmp_path / "q.json")
     assert e2.progress == set() and e2.quiz_history == []
+
+
+def test_quiz_answers_are_spread_over_abcd():
+    """The correct answer shouldn't almost always be the same letter."""
+    answers = [q["answer"] for qs in LessonEngine().quizzes.values() for q in qs]
+    for letter in range(4):
+        assert answers.count(letter) >= len(answers) // 8
