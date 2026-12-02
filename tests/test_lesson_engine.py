@@ -522,3 +522,48 @@ def test_quiz_header_is_one_line_with_question_number(engine):
     assert first == "📝 Quiz: 📦 Variables & Data Types (សំណួរ 1/10)"
     assert blank == ""
     assert "❓" not in result
+
+
+@pytest.mark.parametrize("topic", TOPIC_ORDER)
+def test_lesson_bullets_start_with_khmer(engine, topic):
+    """The "•" is drawn with the font of the word after it, so a bullet
+    before an English word sat at a different spot than one before a
+    Khmer word. Every bullet line starts with a Khmer word."""
+    import re
+    for line in engine.lessons[topic]["theory"].splitlines():
+        m = re.match(r"^\s*• (.)", line)
+        if m:
+            assert "ក" <= m.group(1) <= "៿", line
+
+
+# ── Stopping a quiz ──────────────────────────────────────────────────────
+@pytest.mark.parametrize("word", ["/stop", "stop", "STOP", "ឈប់", "/exit"])
+def test_stop_words_end_the_quiz(engine, word):
+    engine.get_response("/quiz loop")
+    result = engine.get_response(word)
+    assert result.startswith("🛑 បញ្ឈប់ Quiz 🔁 Loop។")
+    assert engine._quiz_state is None
+
+
+def test_cancel_quiz_used_by_clear_chat(engine):
+    """Clear Chat ends the quiz: the next "A" is not a quiz answer."""
+    engine.get_response("/quiz loop")
+    for _ in range(4):
+        engine.get_response("A")
+    saved = engine.cancel_quiz()
+    assert saved["index"] == 4 and engine._quiz_state is None
+    assert "សំណួរ" not in engine.get_response("A")
+    assert engine.quiz_history == []          # not saved as an attempt
+    assert engine.cancel_quiz() is None       # nothing left to cancel
+
+
+def test_restore_quiz_used_by_undo(engine):
+    """Undo after Clear Chat continues at the same question and score."""
+    engine.get_response("/quiz loop")
+    engine.get_response("C")                  # loop Q1 answer is C
+    saved = engine.cancel_quiz()
+    engine.restore_quiz(saved)
+    assert engine._quiz_state["index"] == 1
+    assert engine._quiz_state["score"] == 1
+    engine.restore_quiz(None)                 # no quiz to restore: no change
+    assert engine._quiz_state["index"] == 1
