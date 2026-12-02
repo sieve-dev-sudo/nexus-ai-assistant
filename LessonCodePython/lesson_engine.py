@@ -87,7 +87,7 @@ TOPIC_PATTERNS: List[Tuple[Pattern[str], str]] = [
 ]
 
 START_TRIGGERS = ("/start", "/help", "help", "menu", "start", "មុខងារ")
-QUIZ_STOP_TRIGGERS = ("/stop", "/exit", "stop quiz", "បញ្ឈប់")
+QUIZ_STOP_TRIGGERS = ("/stop", "stop", "/exit", "exit", "stop quiz", "បញ្ឈប់", "ឈប់")
 PROGRESS_TRIGGERS = ("/progress", "progress")
 
 # Fixed order for the progress checklist, independent of lessons.json's
@@ -611,7 +611,7 @@ class LessonEngine:
             if lower in QUIZ_STOP_TRIGGERS:
                 state = self._quiz_state
                 self._quiz_state = None
-                return (f"🛑 បញ្ឈប់ Quiz {topic_label(state['topic'])} ។ "
+                return (f"🛑 បញ្ឈប់ Quiz {topic_label(state['topic'])}។ "
                         f"ពិន្ទុ: {state['score']}/{state['index']}")
             # "/progress" mid-quiz shows progress and keeps the quiz going.
             if lower == "/progress":
@@ -733,6 +733,19 @@ class LessonEngine:
                             "index": 0, "score": 0,
                             "total": len(self.quizzes[topic])}
         return self._present_question()
+
+    def cancel_quiz(self) -> Optional[Dict[str, Any]]:
+        """End the quiz in progress without saving it (used by Clear
+        Chat). Returns a copy of its state so Undo can bring it back,
+        or None if no quiz was running."""
+        state = self._quiz_state
+        self._quiz_state = None
+        return dict(state) if state is not None else None
+
+    def restore_quiz(self, state: Optional[Dict[str, Any]]) -> None:
+        """Bring back a quiz ended by cancel_quiz() (Undo Clear Chat)."""
+        if state is not None:
+            self._quiz_state = dict(state)
 
     def _present_question(self) -> str:
         """Format the current quiz question with its lettered answer options."""
