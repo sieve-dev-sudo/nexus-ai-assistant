@@ -171,3 +171,14 @@ def test_header_without_version(engine):
     out = engine.build_report_html()
     header = out[:out.index("Topics done")]
     assert "Generated" in header and "&nbsp;·&nbsp;" not in header
+
+
+def test_pdf_summary_uses_lessons_and_best_scores(engine):
+    """PDF boxes match the app: quizzes per lesson (x/11) and the
+    average of each lesson's best score."""
+    _add_attempt(engine, "basic", 0)
+    _add_attempt(engine, "basic", 3)
+    out = engine.build_report_html()
+    assert "Quizzes done" in out and ">1/11<" in out
+    s = engine.report_summary()
+    assert f">{s['best_average_pct']}%<" in out
