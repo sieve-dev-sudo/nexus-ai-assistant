@@ -134,6 +134,16 @@ TOPIC_ICONS = {
 # Words that show the quiz list: "/quiz list" (plain "/quiz" does too).
 QUIZ_LIST_WORDS = ("list", "topics", "menu", "?", "បញ្ជី")
 
+# Font for the numbers in the /progress stat boxes. Consolas (on every
+# Windows) has a "1" with a flat base, which reads clearly in "1/11";
+# the others are fallbacks with the same style of digits.
+STAT_FONT = "Consolas, 'Cascadia Mono', 'Courier New', monospace"
+
+# "/quiz = បញ្ជី Quiz" kept in one piece in the /progress tip: Qt would
+# otherwise break the line right after "/" in a narrow window. A word
+# joiner (U+2060) after "/" and non-breaking spaces hold it together.
+QUIZ_TIP = "/\u2060quiz&nbsp;=&nbsp;បញ្ជី&nbsp;Quiz"
+
 
 def topic_title(key: str) -> str:
     """Plain title (no emoji) for a topic; used by the PDF report."""
@@ -326,13 +336,20 @@ class LessonEngine:
         for attempt in self.quiz_history:
             topic = str(attempt.get("topic", ""))
             best[topic] = max(best.get(topic, 0), self._attempt_pct(attempt))
+        # Per lesson, like "lessons done": how many lessons' quizzes were
+        # taken (retakes count once), and the average of their BEST
+        # scores, i.e. the same numbers as the "best quiz" column.
+        best_scores = [best[k] for k in TOPIC_ORDER if k in best]
         return {
             "done": done,
             "total": total,
             "progress_pct": round(done / total * 100) if total else 0,
-            "quizzes_taken": len(self.quiz_history),
+            "quizzes_taken": len(self.quiz_history),          # every attempt
             "average_pct": round(sum(percents) / len(percents)) if percents else None,
             "best_by_topic": best,
+            "quiz_topics_done": len(best_scores),             # lessons with a quiz
+            "best_average_pct": (round(sum(best_scores) / len(best_scores))
+                                 if best_scores else None),
         }
 
     def build_report_html(self, version: str = "", author: str = "Mr. Siev E") -> str:
@@ -354,7 +371,7 @@ class LessonEngine:
           Quiz History (always), so the two tables never share a page."""
         s = self.report_summary()
         now = datetime.now().strftime("%d %b %Y, %H:%M")  # short month: fits on one line
-        avg = f"{s['average_pct']}%" if s["average_pct"] is not None else "–"
+        avg = f"{s['best_average_pct']}%" if s["best_average_pct"] is not None else "–"
         pct = s["progress_pct"]
         nowrap = "white-space:nowrap;"
         muted, line, text = _R["muted"], _R["line"], _R["text"]
@@ -471,7 +488,7 @@ class LessonEngine:
 <table width="100%" cellspacing="6" cellpadding="6" style="margin-top:6px;"><tr>
   {stat("Topics done", f"{s['done']}/{s['total']}")}
   {stat("Progress", f"{pct}%")}
-  {stat("Quizzes taken", str(s['quizzes_taken']))}
+  {stat("Quizzes done", f"{s['quiz_topics_done']}/{s['total']}")}
   {stat("Average score", avg)}
 </tr></table>
 <table width="100%" cellspacing="0" cellpadding="0" style="margin-top:4px;">
@@ -506,8 +523,8 @@ class LessonEngine:
         """Build the /progress card as Qt rich text (HTML), using the
         current theme's colors so it reads well in dark and light mode:
         a header with the overall %, a progress bar, three stat boxes,
-        one row per lesson (status, name, best quiz score) and a
-        suggested next lesson."""
+        one row per lesson (status, name, best quiz score) and a short
+        tip line."""
         c = C  # current theme palette (dark or light)
         s = self.report_summary()
         done, total, pct = s["done"], s["total"], s["progress_pct"]
@@ -531,15 +548,20 @@ class LessonEngine:
                f'<tr>{bar_cells}</tr></table>')
 
         def stat(value: str, label: str) -> str:
+            # Number and label are separate paragraphs, and the number has
+            # its own font: in one paragraph, Windows drew the digits with
+            # the font of the label next to them, so a Khmer label gave
+            # "1/11" a different look from "2/11" beside a Latin label.
             return (f'<td align="center" width="33%" bgcolor="{c["bg_main"]}" style="padding:8px;">'
-                    f'<span style="font-size:15pt; font-weight:700; color:{text};">{value}</span><br>'
-                    f'<span style="color:{muted};">{label}</span></td>')
+                    f'<p style="margin:0; font-family:{STAT_FONT}; font-size:16pt; '
+                    f'font-weight:400; color:{text};">{value}</p>'
+                    f'<p style="margin:0; color:{muted};">{label}</p></td>')
 
-        avg = s["average_pct"]
+        avg = s["best_average_pct"]
         stats = ('<table width="100%" cellspacing="8" cellpadding="0" style="margin-top:6px;"><tr>'
                  + stat(f"{done}/{total}", "មេរៀនរៀនរួច")
-                 + stat(str(s["quizzes_taken"]), "Quiz បានធ្វើ")
-                 + stat(f"{avg}%" if avg is not None else "–", "ពិន្ទុមធ្យម")
+                 + stat(f'{s["quiz_topics_done"]}/{total}', "Quiz បានធ្វើ")
+                 + stat(f"{avg}%" if avg is not None else "–", "ពិន្ទុមធ្យមសរុប")
                  + "</tr></table>")
 
         rows = []
@@ -555,25 +577,26 @@ class LessonEngine:
                 f'{html.escape(row["label"])}</td>'
                 f'<td align="right" style="padding:5px 4px;">{score_html(row["best"])}</td>'
                 f'</tr>')
-        table = (f'<table width="100%" cellspacing="0" cellpadding="0">'
-                 f'<tr><td colspan="3" style="padding:4px; color:{muted};"><b>មេរៀន</b></td>'
-                 f'<td align="right" style="padding:4px; color:{muted};"><b>Quiz ល្អបំផុត</b></td></tr>'
+        # Headings in their own table: a long heading spanning the narrow
+        # ✔ and number columns made Qt widen them and shift every row.
+        headings = (f'<table width="100%" cellspacing="0" cellpadding="0"><tr>'
+                    f'<td style="padding:4px; color:{muted};"><b>មេរៀនមានដូចខាងក្រោម៖</b></td>'
+                    f'<td align="right" style="padding:4px; color:{muted};"><b>ចំនួនភាគរយនៃការតេស្ត</b></td>'
+                    f'</tr></table>')
+        table = (headings + '<table width="100%" cellspacing="0" cellpadding="0">'
                  + "".join(rows) + "</table>")
 
-        next_key = next((k for k in TOPIC_ORDER if k not in self.progress), None)
-        if next_key is None:
-            nxt = (f'<p style="color:{green};"><b>🎉 អបអរសាទរ! អ្នករៀនចប់មេរៀនទាំង '
-                   f'{total} ហើយ។</b> សាកធ្វើ /quiz list ដើម្បីពិនិត្យចំណេះដឹង។</p>')
-        else:
-            nxt = (f'<p style="margin-top:10px;">👉 មេរៀនបន្ទាប់: <b>{TOPIC_ORDER.index(next_key) + 1}. '
-                   f'{html.escape(topic_label(next_key))}</b></p>')
+        # Congratulate once every lesson is done (no "next lesson" line).
+        done_all = (f'<p style="margin-top:10px; color:{green};"><b>🎉 អបអរសាទរ! អ្នករៀនចប់មេរៀនទាំង '
+                    f'{total} ហើយ។</b> សាកធ្វើ /quiz ដើម្បីពិនិត្យចំណេះដឹង។</p>'
+                    if done == total else "")
 
-        tips = (f'<p style="color:{muted};">💡 វាយឈ្មោះ ឬចុចមេរៀននៅ Sidebar ដើម្បីរៀន · '
-                f'/quiz list = បញ្ជី Quiz · /quiz 5 = Quiz មេរៀនទី 5</p>')
+        tips = (f'<p style="margin-top:10px; color:{muted};">👉 វាយឈ្មោះ ឬចុចមេរៀននៅ Sidebar '
+                f'ដើម្បីរៀន និងធ្វើតេស្ត {QUIZ_TIP}</p>')
 
-        return (f'<p style="font-size:14pt;"><b>📊 វឌ្ឍនភាពការសិក្សា</b>'
+        return (f'<p style="font-size:14pt;"><b>📊 របាយការណ៍នៃការសិក្សា</b>'
                 f'&nbsp;&nbsp;<b style="color:{green};">{pct}%</b></p>'
-                + bar + stats + table + nxt + tips)
+                + bar + stats + table + done_all + tips)
 
     def get_response(self, user_input: str) -> str:
         """Route one chat message to a quiz answer, a quiz start, a progress report, a lesson lookup, or the fallback message."""
@@ -700,12 +723,12 @@ class LessonEngine:
         if not arg or _normalize_name(arg) in QUIZ_LIST_WORDS:
             return (f"📝 Quiz តាមមេរៀន: វាយ /quiz និងលេខ ឬឈ្មោះមេរៀន\n\n"
                     f"{self._quiz_menu()}\n\n"
-                    f"ឧ. /quiz 5 ឬ /quiz loop")
+                    f"ឧទាហរណ៍: /quiz 5 ឬ /quiz loop")
         topic = self._resolve_quiz_topic(arg)
         if topic is None:
             return (f"❌ គ្មាន Quiz សម្រាប់ '{arg[:40]}' ទេ។ "
                     f"សូមជ្រើសរើសពីបញ្ជីនេះ:\n\n{self._quiz_menu()}\n\n"
-                    f"ឧ. /quiz 5 ឬ /quiz loop")
+                    f"ឧទាហរណ៍: /quiz 5 ឬ /quiz loop")
         self._quiz_state = {"topic": topic, "questions": list(self.quizzes[topic]),
                             "index": 0, "score": 0,
                             "total": len(self.quizzes[topic])}
@@ -719,8 +742,8 @@ class LessonEngine:
         options_text = "\n".join(
             f"  {chr(65 + i)}. {opt}" for i, opt in enumerate(q["options"])
         )
-        return (f"📝 Quiz: {topic_label(state['topic'])}\n"
-                f"❓ សំណួរ {state['index'] + 1}/{state['total']}\n\n"
+        return (f"📝 Quiz: {topic_label(state['topic'])} "
+                f"(សំណួរ {state['index'] + 1}/{state['total']})\n\n"
                 f"{q['question']}\n\n{options_text}\n\n"
                 f"សូមឆ្លើយ A, B, C ឬ D (វាយ /stop ដើម្បីបញ្ឈប់)")
 
