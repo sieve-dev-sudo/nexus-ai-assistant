@@ -365,10 +365,14 @@ def test_progress_card_is_rich_text_with_every_lesson(engine):
         assert f">{row['num']}.<" in result
 
 
-def test_progress_card_suggests_next_lesson(engine):
+def test_progress_card_title_and_tip(engine):
     engine.get_response("basic")
-    engine.get_response("variables")
-    assert "មេរៀនបន្ទាប់: <b>3. 🔢 Operators</b>" in engine.get_response("/progress")
+    result = engine.get_response("/progress")
+    assert "📊 របាយការណ៍នៃការសិក្សា" in result
+    assert "មេរៀនបន្ទាប់" not in result          # next-lesson line removed
+    tip = "👉 វាយឈ្មោះ ឬចុចមេរៀននៅ Sidebar ដើម្បីរៀន និងធ្វើតេស្ត /quiz = បញ្ជី Quiz"
+    plain = result.replace("\u2060", "").replace("&nbsp;", " ")
+    assert tip in plain
 
 
 def test_progress_card_congratulates_when_all_done(engine):
@@ -386,10 +390,25 @@ def test_progress_card_stats(engine):
     engine.get_response("/quiz loop")
     _answer_all(engine, correct=False)   # 0%
     s = engine.report_summary()
-    assert (s["quizzes_taken"], s["average_pct"]) == (2, 50)
+    assert (s["quiz_topics_done"], s["best_average_pct"]) == (2, 50)
     result = engine.get_response("/progress")
-    assert f">{s['quizzes_taken']}<" in result
-    assert f">{s['average_pct']}%<" in result
+    assert ">2/11<" in result     # quizzes per lesson, like "lessons done"
+    assert ">50%<" in result
+
+
+def test_progress_card_counts_retakes_once_and_uses_best_score(engine):
+    """Taking the same lesson's quiz twice counts as 1 lesson, and the
+    average uses that lesson's best score (the "best quiz" column)."""
+    engine.get_response("/quiz basic")
+    _answer_all(engine, correct=False)   # 0%
+    engine.get_response("/quiz basic")
+    _answer_all(engine, correct=True)    # 100%
+    s = engine.report_summary()
+    assert s["quizzes_taken"] == 2                 # attempts (Quiz History)
+    assert s["quiz_topics_done"] == 1              # lessons
+    assert s["best_average_pct"] == 100            # best, not (0 + 100) / 2
+    result = engine.get_response("/progress")
+    assert ">1/11<" in result and ">100%<" in result
 
 
 @pytest.mark.parametrize("pct, color_key", [(100, "green"), (60, "amber"), (40, "red")])
@@ -441,7 +460,7 @@ def test_old_mixed_quiz_history_is_ignored(tmp_path):
 def test_progress_mid_quiz_keeps_quiz_going(engine):
     engine.get_response("/quiz loop")
     result = engine.get_response("/progress")
-    assert "វឌ្ឍនភាពការសិក្សា" in result and "នៅបន្ត" in result
+    assert "របាយការណ៍នៃការសិក្សា" in result and "នៅបន្ត" in result
     assert engine._quiz_state["index"] == 0          # nothing skipped
     assert "សំណួរ 2/10" in engine.get_response("C")    # loop Q1 answer is C
 
@@ -476,3 +495,30 @@ def test_quiz_answers_are_spread_over_abcd():
     answers = [q["answer"] for qs in LessonEngine().quizzes.values() for q in qs]
     for letter in range(4):
         assert answers.count(letter) >= len(answers) // 8
+
+
+def test_progress_stat_values_share_one_style(engine):
+    """The 3 numbers (lessons, quizzes, average) look the same: no box
+    is bold while the others aren't."""
+    result = engine.get_response("/progress")
+    from LessonCodePython.lesson_engine import STAT_FONT
+    assert STAT_FONT.startswith("Consolas")   # "1" with a flat base
+    style = f"font-family:{STAT_FONT}; font-size:16pt; font-weight:400;"
+    assert result.count(style) == 3          # same font, size, weight
+    # each number is its own paragraph, not sharing a line with its label
+    assert result.count('<br>') == 0
+    assert "ពិន្ទុមធ្យមសរុប" in result
+
+
+def test_progress_table_headings(engine):
+    result = engine.get_response("/progress")
+    assert "<b>មេរៀនមានដូចខាងក្រោម៖</b>" in result
+    assert "<b>ចំនួនភាគរយនៃការតេស្ត</b>" in result
+
+
+def test_quiz_header_is_one_line_with_question_number(engine):
+    result = engine.get_response("/quiz variables")
+    first, blank = result.splitlines()[:2]
+    assert first == "📝 Quiz: 📦 Variables & Data Types (សំណួរ 1/10)"
+    assert blank == ""
+    assert "❓" not in result
