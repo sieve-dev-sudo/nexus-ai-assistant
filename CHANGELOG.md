@@ -13,6 +13,23 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), and uses
 - Answer options are shuffled so the correct answer is spread over
   A, B, C and D
 
+### Changed
+- `/progress` card: title is now "របាយការណ៍នៃការសិក្សា", the "next
+  lesson" line is removed, a short tip line points to `/quiz`, and the
+  table headings read "មេរៀនមានដូចខាងក្រោម៖" / "ចំនួនភាគរយនៃការតេស្ត"
+- Quiz stats are counted per lesson, like "lessons done": "Quiz
+  បានធ្វើ" shows x/11 (a retaken quiz counts once) and the average
+  ("ពិន្ទុមធ្យមសរុប") uses each lesson's best score; the PDF summary
+  boxes use the same numbers ("Quizzes done" x/11)
+- Quiz header is one line: "📝 Quiz: <lesson> (សំណួរ 1/10)"
+- Shorter welcome message and `/start` text; plain `/quiz` shows the
+  quiz list, with a full "ឧទាហរណ៍:" example line
+
+### Fixed
+- The 3 numbers in the `/progress` stat boxes could look different on
+  Windows (digits next to a Khmer label were drawn with the Khmer
+  font); they now share one font (Consolas) and are not bold
+
 ## [1.3.1] - November 29, 2026
 
 ### Changed
