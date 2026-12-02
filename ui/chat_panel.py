@@ -48,6 +48,7 @@ class ChatPanel(QWidget):
         self._history = []  # list of (role, text), kept so Clear Chat can Undo
         self._welcome_text = welcome_text
         self._undo_snapshot = None   # history saved by clear_chat(), for Undo
+        self._undo_quiz = None       # quiz ended by clear_chat(), for Undo
         self._undo_banner = None
         self._undo_timer = None
         self._ignore_next_reply = False  # set by clear_chat() while busy
@@ -111,6 +112,11 @@ class ChatPanel(QWidget):
         a fresh app launch. Keeps a snapshot for 10 seconds so the user
         can Undo before it's gone for good."""
         self._undo_snapshot = list(self._history)  # copy, for potential undo
+
+        # Clearing the chat also ends a quiz in progress (otherwise the
+        # next message was still read as a quiz answer). Kept for Undo.
+        cancel = getattr(self._engine, "cancel_quiz", None)
+        self._undo_quiz = cancel() if cancel else None
 
         # A reply still being computed belongs to the old conversation:
         # drop it when it arrives instead of adding it to the new chat.
@@ -179,6 +185,7 @@ class ChatPanel(QWidget):
         hide the banner AND permanently discard the snapshot."""
         self._remove_banner_widgets()
         self._undo_snapshot = None
+        self._undo_quiz = None
 
     def _undo_clear(self):
         """Restore the chat exactly as it was before the last Clear Chat."""
@@ -200,8 +207,12 @@ class ChatPanel(QWidget):
             else:
                 self._add_ai_bubble(text)
 
+        restore = getattr(self._engine, "restore_quiz", None)
+        if restore:
+            restore(self._undo_quiz)    # the quiz continues where it was
         self._remove_banner_widgets()
         self._undo_snapshot = None
+        self._undo_quiz = None
 
     def is_busy(self) -> bool:
         """True while a reply is still being computed in the background."""
